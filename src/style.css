@@ -1,0 +1,13 @@
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: monospace;
+}
+
+#cat {
+  font-size: 32px;
+  cursor: pointer;
+  user-select: none;
+  color: red;
+}
