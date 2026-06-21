@@ -1,13 +1,64 @@
-body {
-  margin: 0;
-  background: transparent;
-  overflow: hidden;
-  font-family: monospace;
+:root {
+  --text-color: rgba(128, 128, 128, 0.5);
+  --active-color: rgba(255, 255, 255, 1);
 }
 
-#cat {
-  font-size: 32px;
+body {
+  margin: 0;
+  background: transparent !important;
+  overflow: hidden;
+  font-family: monospace;
   cursor: pointer;
   user-select: none;
-  color: red;
+  color: var(--text-color);
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.wobble{
+  animation: wobble 30s infinite;
+}
+
+@keyframes wobble {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  25% {
+    transform: scale(1.1) rotate(5deg);
+  }
+
+  50% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  75% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+#ascii {
+  text-align: center;
+  font-size: 6px;
+  transition: 0.3s ease;
+}
+
+.active {
+  animation: click 0.3s ease;
+}
+
+@keyframes click {
+  0%   { transform: scale(1); color: var(--text-color); }
+  50%  { transform: scale(0.92); color: var(--active-color); }
+  100% { transform: scale(1); color: var(--text-color); }
 }

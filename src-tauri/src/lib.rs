@@ -1,10 +1,10 @@
 use tauri::Manager;
 use std::process::Command;
-
 use winapi::um::winuser::{
     FindWindowA, FindWindowExA, SetParent,
 };
 use std::ptr::null_mut;
+use dirs;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -18,10 +18,9 @@ pub fn run() {
         )?;
       }
 
-      // ✔ poprawny dostęp do okna
       let window = app.get_webview_window("main").unwrap();
 
-      // ✔ WYWOŁANIE funkcji (to było brakujące)
+      // NIE deklaracja — tylko wywołanie
       attach_to_desktop(&window);
 
       Ok(())
@@ -33,13 +32,15 @@ pub fn run() {
 
 #[tauri::command]
 fn open_terminal() {
-    Command::new("cmd")
-        .args(["/C", "start", "cmd"])
+    let desktop = dirs::desktop_dir().unwrap();
+
+    Command::new("wt")
+        .arg("-d")
+        .arg(desktop)
         .spawn()
         .expect("failed");
 }
 
-// ✔ POPRAWNY TYP
 fn attach_to_desktop(window: &tauri::WebviewWindow) {
     unsafe {
         let progman = FindWindowA(
@@ -47,6 +48,7 @@ fn attach_to_desktop(window: &tauri::WebviewWindow) {
             null_mut(),
         );
 
+        // trigger WorkerW
         FindWindowExA(
             progman,
             null_mut(),
@@ -54,7 +56,8 @@ fn attach_to_desktop(window: &tauri::WebviewWindow) {
             null_mut(),
         );
 
-        let hwnd = window.hwnd().unwrap().0;
+        // UWAGA: Tauri v2 - handle okna (Windows only)
+        let hwnd = window.hwnd().unwrap().0 as isize;
 
         SetParent(hwnd as *mut _, progman as *mut _);
     }
